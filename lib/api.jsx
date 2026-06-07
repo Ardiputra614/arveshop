@@ -65,13 +65,15 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // ✅ Simpan halaman terakhir sebelum redirect
       const currentPath = window.location.pathname + window.location.search;
 
-      // Jangan simpan kalau sudah di halaman login/register
-      if (currentPath !== "/login" && currentPath !== "/register") {
-        sessionStorage.setItem("redirectAfterLogin", currentPath);
+      // Jangan redirect kalau udah di login/register, biar catch block handle error message
+      if (currentPath === "/login" || currentPath === "/register") {
+        return Promise.reject(error);
       }
+
+      // Simpan halaman terakhir sebelum redirect
+      sessionStorage.setItem("redirectAfterLogin", currentPath);
 
       // Redirect ke login
       window.location.href = "/login";

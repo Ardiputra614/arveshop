@@ -45,6 +45,12 @@ export default function HomePage() {
 
   const fetchedRef = useRef(false);
 
+  // Safety timeout: force loading off after 8s
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 8000);
+    return () => clearTimeout(t);
+  }, []);
+
   const getServiceCacheKey = (kategoriId, page) =>
     `services_${kategoriId}_${page}`;
 
@@ -93,10 +99,13 @@ export default function HomePage() {
 
       if (data.length > 0) {
         setKategori(data[0].id);
+      } else {
+        setLoading(false);
       }
     } catch (err) {
       console.error(err);
       setError("Gagal load kategori");
+      setLoading(false);
     }
   };
 
@@ -120,6 +129,8 @@ export default function HomePage() {
           append ? [...prev, ...cached.data] : cached.data,
         );
         setHasMore(pageNum < cached.meta.total_page);
+        if (pageNum === 1) setLoading(false);
+        else setLoadingMore(false);
         return;
       }
 
@@ -156,6 +167,23 @@ export default function HomePage() {
   useEffect(() => {
     if (!fetchedRef.current) {
       fetchedRef.current = true;
+
+      const catCache = cacheManager.get("categories");
+      if (catCache && catCache.length > 0) {
+        setCategories(catCache);
+        const firstId = catCache[0].id;
+        setKategori(firstId);
+        const svcCache = cacheManager.get(`services_${firstId}_1`);
+        if (svcCache) {
+          setServices(svcCache.data);
+          setHasMore(1 < svcCache.meta.total_page);
+          setLoading(false);
+          const popularCache = cacheManager.get("popular_services");
+          if (popularCache) setPopularServices(popularCache);
+          return;
+        }
+      }
+
       fetchCategories();
     }
   }, []);

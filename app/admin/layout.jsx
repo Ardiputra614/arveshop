@@ -33,7 +33,7 @@ export default function AdminLayout({ children }) {
     const fetchUser = async () => {
       try {
         const res = await api.get("/api/me");
-        const userData = res.data.user;
+        const userData = res?.data?.user;
 
         // ✅ Kalau bukan superadmin, redirect ke home
         if (userData?.role !== "superadmin") {
@@ -120,6 +120,12 @@ export default function AdminLayout({ children }) {
   ];
 
   const profileLinks = [
+    {
+      type: "link",
+      href: "/admin/profile",
+      label: "Edit Profil",
+      icon: <User className="w-4 h-4" />,
+    },
     { type: "divider" },
     {
       type: "button",

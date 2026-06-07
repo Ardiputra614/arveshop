@@ -175,6 +175,12 @@ export default function Navbar({ user }) {
                       >
                         History
                       </Link>
+                      <Link
+                        href="/profile"
+                        className="block px-4 py-3 text-sm text-gray-300 hover:bg-gray-700"
+                      >
+                        Profile
+                      </Link>
                       <button
                         onClick={handleLogout}
                         className="w-full text-left px-4 py-3 text-sm text-red-400 hover:bg-gray-700"
@@ -241,6 +247,14 @@ export default function Navbar({ user }) {
                 className="block text-gray-300"
               >
                 History
+              </Link>
+
+              <Link
+                href="/profile"
+                onClick={() => setOpen(false)}
+                className="block text-gray-300"
+              >
+                Profile
               </Link>
 
               <button

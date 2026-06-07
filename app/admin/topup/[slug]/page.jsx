@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import FormatRupiah from "../../../../components/home/FormatRupiah";
 import axios from "axios";
 import { useParams } from "next/navigation";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import { useRouter } from "next/navigation";
 // import { useUser } from "../../../hooks/useUser";
 import { useUser } from "@/hooks/useUser";
@@ -12,7 +12,7 @@ import { useUser } from "@/hooks/useUser";
 // MAIN COMPONENT - ADMIN TOPUP SIMPLE
 // =============================================
 export default function AdminTopupSimple() {
-  const url = process.env.NEXT_PUBLIC_GOLANG_URL;
+  const url = process.env.NEXT_PUBLIC_GOLANG_URL || "http://localhost:8080";
   const params = useParams();
   const slug = params.slug;
   const router = useRouter();
@@ -80,13 +80,7 @@ export default function AdminTopupSimple() {
           errorMessage = error.message || errorMessage;
         }
 
-        // 3. KIRIM KE ERROR TRACKING SERVICE (opsional tapi recommended)
-        if (process.env.NODE_ENV === "production") {
-          // Contoh: send to Sentry, LogRocket, etc.
-          captureException(error, { extra: { slug, url } });
-        }
-
-        // 4. TAMPILKAN KE USER
+        // 3. TAMPILKAN KE USER
         toast.error(errorMessage, {
           position: "top-right",
           autoClose: 5000,
@@ -108,6 +102,7 @@ export default function AdminTopupSimple() {
   }, [slug, url]);
 
   const isPlnProduct = service?.category?.name?.toLowerCase() === "pln";
+  const plnData = null;
 
   const formatCustomerNo = () => {
     if (!service) return "";
@@ -229,6 +224,7 @@ export default function AdminTopupSimple() {
 
   return (
     <div className="min-h-screen ">
+      <ToastContainer position="top-right" autoClose={3000} />
       <div className="container mx-auto px-4 max-w-7xl py-6">
         {/* Header */}
         <div className="rounded-2xl shadow-xl overflow-hidden mb-6">

@@ -148,7 +148,7 @@ export default function PaymentMethodPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
-  const url = process.env.NEXT_PUBLIC_GOLANG_URL;
+  const url = process.env.NEXT_PUBLIC_GOLANG_URL || "http://localhost:8080";
 
   // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -201,8 +201,8 @@ export default function PaymentMethodPage() {
       const searchLower = search.toLowerCase();
       filtered = filtered.filter(
         (method) =>
-          method.name.toLowerCase().includes(searchLower) ||
-          method.type.toLowerCase().includes(searchLower),
+          (method.name || "").toLowerCase().includes(searchLower) ||
+          (method.type || "").toLowerCase().includes(searchLower),
       );
     }
 
@@ -270,8 +270,8 @@ export default function PaymentMethodPage() {
 
     setFormData({
       name: method.name || "",
-      percentage_fee: method.percentage_fee || "",
-      nominal_fee: method.nominal_fee || "",
+      percentage_fee: method.percentage_fee ?? "",
+      nominal_fee: method.nominal_fee ?? "",
       type: method.type || "",
       fee_type: method.fee_type || "",
       is_active: method.is_active || false,

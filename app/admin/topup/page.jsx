@@ -55,7 +55,7 @@ export default function AdminTopupList() {
 
       // Hitung stats
       const activeCount = servicesData.filter(
-        (s) => s.buyer_product_status && s.seller_product_status,
+        (s) => s.is_active,
       ).length;
 
       setStats({
@@ -106,8 +106,7 @@ export default function AdminTopupList() {
   };
 
   const getStatusBadge = (service) => {
-    const isActive =
-      service.buyer_product_status && service.seller_product_status;
+    const isActive = service.is_active;
     return isActive ? (
       <span className="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-medium">
         Active

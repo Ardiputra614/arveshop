@@ -16,7 +16,7 @@ import api from "@/lib/api";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const API_URL = process.env.NEXT_PUBLIC_GOLANG_URL;
+const API_URL = process.env.NEXT_PUBLIC_GOLANG_URL || "http://localhost:8080";
 const CATEGORIES_API = `${API_URL}/api/admin/categories`;
 
 export default function CategoryPage() {

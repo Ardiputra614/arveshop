@@ -288,17 +288,10 @@ export default function ProductPage() {
           onChange={(e) => {
             const value = e.target.value;
 
-            setForm({
-              ...form,
+            setFilters((prev) => ({
+              ...prev,
               product_type: value,
-
-              ...(value === "prepaid"
-                ? {
-                    admin: 0,
-                    commission: 0,
-                  }
-                : {}),
-            });
+            }));
           }}
         >
           <option value="">Product Type</option>

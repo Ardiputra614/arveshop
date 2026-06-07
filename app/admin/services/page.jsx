@@ -61,7 +61,7 @@ export default function ServicePage() {
 
   const [formErrors, setFormErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const url = process.env.NEXT_PUBLIC_GOLANG_URL;
+  const url = process.env.NEXT_PUBLIC_GOLANG_URL || "http://localhost:8080";
 
   // File preview states
   const [logoPreview, setLogoPreview] = useState(null);
@@ -76,7 +76,7 @@ export default function ServicePage() {
       const response = await api.get(`${url}/api/admin/services`);
       setServices(response.data.data);
     } catch (error) {
-      toast.error("Gagal memuat data service", error);
+      toast.error("Gagal memuat data service");
     } finally {
       setLoading(false);
     }
